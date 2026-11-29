@@ -4,7 +4,7 @@ Static showcase site for the Technology vertical of Solo Empire. It shows positi
 testing only: one home page and one service page, built from data in `lib/`.
 
 - Visual world: Systems blueprint
-- Vercel project: `solo-agency-technology` (live: https://solo-agency-technology.vercel.app, deployed by Vercel CLI; it can lag `main`, see `PRODUCT.md`)
+- Vercel project: `solo-agency-technology` (live: https://solo-agency-technology.vercel.app, Git-linked, a push to `main` starts a deploy; see `PRODUCT.md`)
 - Routes: `/`, `/services/`, `/services/ai-automation-workflow-sprint/`
 - Commercial status: `target` / P1 (เตรียมไว้ใน portfolio)
 - No database, authentication, API, payment, lead form or customer data.
