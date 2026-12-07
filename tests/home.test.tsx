@@ -1,6 +1,7 @@
 import { renderToString } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import HomePage from '@/app/page';
+import { sprintFlow } from '@/lib/sprint-flow';
 import NotFound from '@/app/not-found';
 import ServicesPage from '@/app/services/page';
 import { PseoLandingPage } from '@/components/pseo-page';
@@ -19,6 +20,15 @@ describe('home page', () => {
     expect(html).toContain(esc(readinessCopy(site.status).label));
     expect(html).toContain('ยังไม่มี lead form หรือการรับข้อมูลลูกค้า');
     expect(html).toContain('no client claims');
+  });
+
+  it('renders the sprint flow diagram with its first step and controls', () => {
+    const html = renderToString(<HomePage />);
+    expect(html).toContain('id="flow"');
+    expect(html).toContain('Sprint เดินยังไง');
+    expect(html).toContain(esc(sprintFlow.steps[0].text));
+    // React marks text boundaries with <!-- --> comments; compare the text only.
+    expect(html.replace(/<!-- -->/g, '')).toContain('1 / ' + sprintFlow.steps.length);
   });
 
   it('links twice to the pre-rendered service page and has no form', () => {
