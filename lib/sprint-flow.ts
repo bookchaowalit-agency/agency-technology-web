@@ -1,13 +1,14 @@
+import { BadgeCheck, FlaskConical, Gauge, PencilRuler, Workflow } from '@lucide/icons';
 import type { FlowSpec } from '@bookchaowalit/ui-flow-diagram';
 
 // The workflow sprint as a moving diagram; wording follows site.offerDetail and site.promise.
 export const sprintFlow: FlowSpec = {
   nodes: [
-    { id: 'workflow', name: 'Workflow เดียว', col: 0, row: 0 },
-    { id: 'baseline', name: 'Baseline', col: 1, row: 0 },
-    { id: 'design', name: 'ออกแบบระบบ', col: 2, row: 0 },
-    { id: 'prototype', name: 'Prototype', col: 3, row: 0 },
-    { id: 'acceptance', name: 'Acceptance', col: 4, row: 0 },
+    { id: 'workflow', name: 'Workflow เดียว', col: 0, row: 0, icon: Workflow },
+    { id: 'baseline', name: 'Baseline', col: 1, row: 0, icon: Gauge },
+    { id: 'design', name: 'ออกแบบระบบ', col: 2, row: 0, icon: PencilRuler },
+    { id: 'prototype', name: 'Prototype', col: 3, row: 0, icon: FlaskConical },
+    { id: 'acceptance', name: 'Acceptance', col: 4, row: 0, icon: BadgeCheck },
   ],
   steps: [
     { edges: [['workflow', 'baseline']], text: 'เลือก process เดียวที่ติดขัด แล้ววัด baseline ก่อนเริ่ม' },
