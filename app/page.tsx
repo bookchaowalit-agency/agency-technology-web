@@ -4,6 +4,9 @@ import { LangText } from '@/components/lang-text';
 import SiteLinks, { portfolioHref } from '@/components/site-links';
 import { type AgencyStatus, readinessCopy } from '@/lib/readiness';
 import { site } from '@/lib/site';
+import { sprintFlow } from '@/lib/sprint-flow';
+import { FlowDiagram } from '@bookchaowalit/ui-flow-diagram';
+import '@bookchaowalit/ui-flow-diagram/styles.css';
 
 function Artifact() {
   const labels = site.scope.slice(0, 4);
@@ -96,6 +99,11 @@ export default function HomePage() {
             <div className="register-row"><span>สิ่งที่ต้อง build</span><p>{site.asset}</p></div>
             <div className="register-row"><span>fit ตอนนี้</span><p>{site.fit}</p></div>
           </div>
+        </section>
+
+        <section id="flow" className="flow-section" aria-labelledby="flow-title">
+          <h2 id="flow-title">Sprint เดินยังไง</h2>
+          <FlowDiagram spec={sprintFlow} ariaLabel="Workflow sprint: เลือก workflow เดียว วัด baseline ออกแบบระบบ ส่ง prototype แล้วตรวจรับตาม acceptance criteria" />
         </section>
 
         <section id="readiness" className="readiness-section">
