@@ -14,6 +14,18 @@ One process, drawn from friction to measurable handoff.
 
 Artifact ใช้ geometry ที่อธิบายภาษาของ vertical นี้และทำหน้าที่เป็น evidence loom: buyer → problem → offer → readiness
 
+## Page structure
+
+หน้าแรกเป็นแผ่นแบบวิศวกรรม (engineering drawing sheet): กรอบแผ่นแบบสองเส้นบนกระดาษ blueprint มีแถบเลขโซน 1–6 ด้านบน (`app/page.tsx`, CSS `.bp-*` ใน `app/globals.css`)
+
+- GENERAL ARRANGEMENT (`#top`): promise (h1), thesis, CTA, ลิงก์ service page; artifact เป็น VIEW 1 ในกรอบเส้นประ มี balloon เลข 1–5 ชี้เข้าแบบ
+- Title block มุมขวาล่าง: Project, buyer, offer, สถานะ, DWG และ REV แทนแถว signal 3 ช่อง
+- SECTION A–A: problem อยู่ใต้เส้นบอกขนาดระหว่างเครื่องหมายตัด A–A
+- DETAIL B (`#offer`): offer, offerDetail; scope เป็นตาราง parts list ที่เลข item ตรงกับ balloon ในแบบ; asset และ fit เป็น NOTE 1–2
+- DETAIL C (`#flow`): FlowDiagram
+- REVISION BLOCK (`#readiness`): readiness อยู่ในแถว revision "A" มีลิงก์ portfolio หนึ่งลิงก์
+- footer เป็นแถบล่างของแผ่นแบบ; จอแคบ: title block เรียงเป็นแถว, โซนเหลือ 3 ช่อง
+
 ## Boundaries
 
 สถานะ commercial คือ target / P1; URL นี้เป็น showcase เท่านั้น ไม่ใช่หลักฐานว่ามีลูกค้า agency, ไม่รับข้อมูลลูกค้า, ไม่ใช่คำแนะนำ regulated และไม่เปลี่ยนงาน freelance/client เดิมให้เป็น agency traction
