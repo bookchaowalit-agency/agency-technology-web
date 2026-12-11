@@ -1,0 +1,22 @@
+/*
+ * Technology visual world (blueprint paper / cobalt / pencil line), expressed in the design-floor token names.
+ * Loaded after design-floor/tokens.css, which stays an unchanged copy (ADR-0007).
+ */
+
+:root {
+  --color-bg: #dfeef5;
+  --color-surface: #c9e0eb;
+  --color-fg: #0b2635;
+  --color-fg-muted: #446373;
+  --color-accent: #1759c8;
+  --color-accent-fg: #edf8fb;
+  --color-border: #9dbdce;
+  --color-focus: #0b2635; /* the focus ring is --ink: ux-floor.css falls back to it */
+
+  /* next/font/local exposes the renamed Noto faces as these variables. */
+  --font-sans: var(--font-sans-thai), Arial, sans-serif;
+  --font-serif: var(--font-serif-thai), Georgia, "Times New Roman", serif;
+  /* The original mono stack for Latin; Thai glyphs the monospace font lacks fall through to the Thai face
+     after it, not to an OS font. */
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace, var(--font-sans-thai);
+}
