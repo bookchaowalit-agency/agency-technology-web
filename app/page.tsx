@@ -7,6 +7,8 @@ import { site } from '@/lib/site';
 import { sprintFlow } from '@/lib/sprint-flow';
 import { FlowDiagram } from '@bookchaowalit/ui-flow-diagram';
 import '@bookchaowalit/ui-flow-diagram/styles.css';
+import { SiteMark } from '@/components/site-mark';
+import { ModuleDrawing } from '@/components/module-drawing';
 
 // Engineering drawing sheet: a framed sheet with zone marks, the blueprint artifact as the main view with
 // numbered callouts, a title block bottom-right, a section cut for the problem, a parts list whose item numbers
@@ -17,12 +19,7 @@ const zones = ['1', '2', '3', '4', '5', '6'];
 function DrawingView() {
   return (
     <div className="bp-view-frame">
-      <div className="artifact artifact-blueprint" aria-hidden="true">
-        <span className="blueprint-axis blueprint-axis-x" /><span className="blueprint-axis blueprint-axis-y" />
-        <span className="blueprint-node node-a" /><span className="blueprint-node node-b" /><span className="blueprint-node node-c" />
-        <span className="blueprint-label label-a">ฐานเดิม</span><span className="blueprint-label label-b">ต้นแบบ</span><span className="blueprint-label label-c">ตรวจรับ</span>
-        <strong>ONE WORKFLOW</strong><small>baseline → prototype → acceptance</small>
-      </div>
+      <ModuleDrawing />
       {/* Callout balloons: their numbers are the item numbers of the parts list in #offer. */}
       <ol className="bp-callouts" aria-hidden="true">
         {site.scope.map((item, index) => <li key={item} className={`bp-callout bp-callout-${index + 1}`}><span>{index + 1}</span></li>)}
@@ -42,11 +39,11 @@ export default function HomePage() {
     <div className={`site-shell bp-shell archetype-${site.design.archetype}`} data-site={site.slug}>
       <header className="site-header bp-header">
         <a className="brand" href="#top">
-          <span className="brand-mark" aria-hidden="true">{String(site.number).padStart(2, '0')}</span>
+          <SiteMark />
           <span><strong>{site.name}</strong><small>{site.thaiName}</small></span>
         </a>
         <span className="bp-dwg" aria-hidden="true">DWG {dwg} · SHEET 1 / 1</span>
-        <nav aria-label="เมนูหลัก"><a href="#offer">ขอบเขต</a><a href="#readiness">ความพร้อม</a><Link href={servicePath}>บริการ</Link></nav>
+        <nav aria-label="เมนูหลัก" className="bp-index"><a href="#offer"><span aria-hidden="true">DET B</span>ขอบเขต</a><a href="#readiness"><span aria-hidden="true">REV</span>ความพร้อม</a><Link href={servicePath}><span aria-hidden="true">SHT 2</span>บริการ</Link></nav>
       </header>
 
       <main id="main-content" className="bp-sheet">
@@ -83,7 +80,7 @@ export default function HomePage() {
 
         <section className="bp-section-cut" aria-labelledby="bp-problem">
           <p className="bp-tag" aria-hidden="true">SECTION A–A</p>
-          <h2 id="bp-problem">โจทย์ที่ต้องทำให้เห็นชัด</h2>
+          <h2 id="bp-problem" className="bp-sec-head"><span className="bp-sec-bubble" aria-hidden="true"><b>A</b><b>1</b></span>โจทย์ที่ต้องทำให้เห็นชัด</h2>
           <div className="bp-dimension" aria-hidden="true"><span className="bp-cut-mark">A</span><i /><span className="bp-cut-mark">A</span></div>
           <p className="bp-problem">{site.problem}</p>
         </section>
@@ -132,7 +129,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <footer className="site-footer bp-footer"><span>SE / {site.name}</span><span>ตัวอย่างบริการ · ไม่มีชื่อหรือผลงานลูกค้า</span><SiteLinks /></footer>
+        <footer className="site-footer bp-footer"><span className="bp-footer-name"><SiteMark className="site-mark-sm" />SE / {site.name}</span><span>ตัวอย่างบริการ · ไม่มีชื่อหรือผลงานลูกค้า</span><SiteLinks /></footer>
       </main>
     </div>
   );

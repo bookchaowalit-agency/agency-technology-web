@@ -364,3 +364,81 @@ a { color: inherit; }
   .bp-rev-row { grid-template-columns: 44px minmax(0, 1fr); }
 }
 @media (max-width: 650px) { .bp-view-frame .artifact-blueprint strong { top: 16px; bottom: auto; } }
+
+/* Identity round 2 (2026-12-11): its own mark (a title block in miniature), a sheet-index nav, a blue plate
+   button with registration corner marks, the problem heading led by a section bubble (A / 1), a two-view module
+   drawing with a revision cloud as the hero, and a footer drawn as a title-block strip. Replaces the shared
+   number box, nav, button and heading style. */
+.site-mark { display: inline-flex; flex: none; }
+.site-mark svg { display: block; width: 48px; height: 48px; }
+.site-mark-sm svg { width: 28px; height: 28px; }
+.mk-frame { fill: var(--bg); stroke: var(--ink); stroke-width: 2.4; }
+.mk-rule { stroke: var(--ink); stroke-width: 1.6; }
+.mk-thin { stroke: var(--muted); stroke-width: 1.2; }
+.mk-datum { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.mk-datum-fill { fill: var(--ink); }
+.mk-delta { fill: var(--accent); }
+.pseo-header .site-mark svg { width: 42px; height: 42px; }
+
+.bp-shell .brand strong { font-family: var(--mono); font-size: 15px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.bp-shell .bp-dwg { padding: 6px 10px; color: var(--ink); border: 1.5px solid var(--ink); font-weight: 700; }
+.bp-index { gap: 0 !important; border: 1.5px solid var(--ink); background: var(--bg); }
+.bp-shell .bp-index a { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; min-width: 96px; min-height: 50px; padding: 4px 14px; color: var(--ink); font-weight: 700; line-height: 1.3; text-decoration: none; }
+.bp-shell .bp-index a + a { border-left: 1.5px solid var(--ink); }
+.bp-shell .bp-index a span { color: var(--accent); font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: .06em; }
+.bp-shell .bp-index a:hover { color: var(--color-accent-fg); background: var(--accent); }
+.bp-shell .bp-index a:hover span { color: var(--color-accent-fg); }
+
+/* Button: a blue plate with registration corner marks outside it. */
+.bp-shell .primary-link { position: relative; gap: 14px; min-height: 50px; padding: 0 22px; color: var(--color-accent-fg); background: var(--accent); border: 0; font-family: var(--mono); font-size: 15px; font-weight: 700; text-decoration: none; }
+.bp-shell .primary-link::before, .bp-shell .primary-link::after { position: absolute; width: 10px; height: 10px; content: ''; }
+.bp-shell .primary-link::before { top: -6px; left: -6px; border-top: 1.5px solid var(--ink); border-left: 1.5px solid var(--ink); }
+.bp-shell .primary-link::after { right: -6px; bottom: -6px; border-right: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); }
+.bp-shell .primary-link:hover { color: var(--color-accent-fg); background: var(--ink); }
+.bp-shell .readiness-note .readiness-link { padding: 0 14px; border: 1.5px solid currentColor; text-decoration: none; }
+
+/* Problem heading: a section bubble (cut A, sheet 1) before it. */
+.bp-shell .bp-sec-head { display: flex; align-items: center; gap: 18px; }
+.bp-sec-bubble { display: inline-grid; flex: none; grid-template-rows: 1fr 1fr; width: 58px; height: 58px; overflow: hidden; border: 2px solid var(--ink); border-radius: 50%; font-family: var(--mono); font-size: 15px; line-height: 1; text-align: center; }
+.bp-sec-bubble b { display: grid; place-items: center; }
+.bp-sec-bubble b:first-child { color: var(--color-accent-fg); background: var(--accent); border-bottom: 2px solid var(--ink); }
+.bp-shell .bp-offer h2, .bp-shell .bp-flow h2, .bp-shell .bp-revision h2 { padding-left: 14px; border-left: 6px solid var(--accent); }
+
+/* Hero drawing. */
+.bp-shell .bp-view-frame .md-art { min-height: 0; border: 0; background: transparent; }
+.md-art svg { display: block; width: 100%; height: auto; }
+.md-obj { fill: none; stroke: var(--ink); stroke-width: 2.4; }
+.md-obj-thin { fill: none; stroke: var(--ink); stroke-width: 1.4; }
+.md-fill { fill: var(--panel); }
+.md-hidden { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 6 4; }
+.md-center { stroke: var(--accent); stroke-width: .9; stroke-dasharray: 14 3 2 3; }
+.md-proj { stroke: var(--muted); stroke-width: .8; stroke-dasharray: 2 4; }
+.md-ext { stroke: var(--muted); stroke-width: .9; }
+.md-dim { stroke: var(--accent); stroke-width: 1; }
+.md-arrow { fill: var(--accent); }
+.md-core { fill: var(--ink); }
+.md-pin { stroke: var(--ink); stroke-width: 2; }
+.md-trace { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linejoin: round; }
+.md-cloud { fill: none; stroke: var(--accent); stroke-width: 1.4; }
+.md-delta { fill: var(--bg); stroke: var(--accent); stroke-width: 1.6; }
+.md-delta-t { fill: var(--accent); font-family: var(--mono); font-size: 9px; font-weight: 700; }
+.md-leader circle { fill: var(--accent); }
+.md-leader polyline { fill: none; stroke: var(--ink); stroke-width: 1; }
+.md-note { fill: var(--ink); font-family: var(--sans); font-size: 14px; font-weight: 700; }
+.md-small { fill: var(--muted); font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .06em; }
+.md-title { fill: var(--ink); font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: .1em; }
+
+/* Footer: a title-block strip. */
+.bp-shell .bp-footer { display: grid; grid-template-columns: auto 1fr; gap: 0; margin-top: 24px; padding: 0; border: 2px solid var(--ink); background: var(--bg); }
+.bp-shell .bp-footer > * { min-width: 0; padding: 10px 14px; }
+.bp-shell .bp-footer > span:nth-child(2) { border-left: 1px solid var(--ink); text-align: right; }
+.bp-shell .bp-footer .site-links { grid-column: 1 / -1; border-top: 1px solid var(--ink); }
+.bp-footer-name { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 700; }
+
+@media (max-width: 650px) {
+  .bp-shell .bp-index { margin-left: 0 !important; }
+  .bp-shell .bp-index a { min-width: 0; padding: 4px 10px; }
+  .bp-sec-bubble { width: 48px; height: 48px; font-size: 13px; }
+  .bp-shell .bp-footer { grid-template-columns: 1fr; }
+  .bp-shell .bp-footer > span:nth-child(2) { border-top: 1px solid var(--ink); border-left: 0; text-align: left; }
+}

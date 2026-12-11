@@ -8,6 +8,17 @@
 
 หน้าแรกเริ่มด้วย promise ที่อธิบายการตัดสินใจที่ช่วยได้ ต่อด้วย thesis, working artifact, buyer/offer/status signal และ CTA ไปยัง scope ที่มีจริง
 
+
+## Identity (round 2, 2026-12-11)
+
+Own mark, header, nav, button, heading style and hero drawing, so the site no longer shares the agency number box, nav, button and the repeated heading style.
+
+- **Mark**: a title block in miniature (frame, datum target, blue revision delta), `components/site-mark.tsx` (also service pages, footer).
+- **Header**: mono brand, boxed DWG label, nav as a sheet index (joined cells `DET B / REV / SHT 2` over the Thai label). **Button**: blue plate with registration corner marks outside it.
+- **Headings**: the problem heading is led by a section bubble (A over 1); detail headings carry a blue edge bar.
+- **Hero artifact**: `components/module-drawing.tsx`, a two-view drawing of one workflow module — front view with core, pins, traces and connector, side view, centre and hidden lines, dimension lines without figures, a revision cloud with delta A, leader notes ฐานเดิม / ต้นแบบ / ตรวจรับ. The numbered callouts stay over it.
+- **Footer**: a title-block strip (name cell, notice cell, links row).
+
 ## Signature artifact
 
 One process, drawn from friction to measurable handoff.
