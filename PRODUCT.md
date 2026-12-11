@@ -17,7 +17,7 @@ send anything.
 ## What works today
 
 1. Home page: promise, buyer, starting offer, scope (AI systems, Software, Data, Cloud, Automation), what must be built, and an honest readiness note
-   (`target` / P1, "เตรียมไว้ใน portfolio").
+   (`target` / P1, "กำลังเตรียมเปิดให้บริการ").
 2. Service page: search intent, a 4-step workflow, deliverables, evidence boundary and the readiness
    gate that must pass before any inquiry is accepted. It carries Service and BreadcrumbList JSON-LD.
 3. Search engines are kept out by default (`noindex, nofollow`, `Disallow: /`, empty sitemap). Indexing turns on only
