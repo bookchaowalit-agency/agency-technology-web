@@ -1,6 +1,8 @@
 // Hero artifact: a two-view technical drawing of one workflow module — front view with the core, traces and a
 // connector, a side view, centre lines, hidden lines, dimension lines without figures, leader notes
 // (ฐานเดิม / ต้นแบบ / ตรวจรับ) and a revision cloud. Decorative only: no product or measurement is claimed.
+import type { ReactNode } from 'react';
+
 function cloud(x: number, y: number, w: number, h: number, r = 7) {
   const parts: string[] = [`M${x} ${y}`];
   for (let i = x; i < x + w; i += r * 2) parts.push(`a${r} ${r} 0 0 1 ${r * 2} 0`);
@@ -10,11 +12,22 @@ function cloud(x: number, y: number, w: number, h: number, r = 7) {
   return parts.join(' ');
 }
 
-export function ModuleDrawing() {
+// Callout leaders in viewBox units: balloon centre (bx, by) → the feature it marks (tx, ty). The HTML balloons
+// are placed at the same points (see .bp-callout-N in globals.css), so leaders stay on the module at any width.
+export const CALLOUTS = [
+  { bx: 24, by: 24, tx: 76, ty: 86 }, // corner fixing
+  { bx: 320, by: 24, tx: 298, ty: 108 }, // connector
+  { bx: 460, by: 130, tx: 420, ty: 140 }, // side view
+  { bx: 460, by: 24, tx: 418, ty: 72 }, // side view top
+  { bx: 24, by: 300, tx: 60, ty: 250 }, // enclosure base
+];
+
+export function ModuleDrawing({ callouts = 0, children }: { callouts?: number; children?: ReactNode }) {
   const pins = [0, 1, 2, 3, 4];
   return (
     <div className="artifact artifact-blueprint md-art" aria-hidden="true">
       <svg viewBox="0 0 480 330" focusable="false">
+        {CALLOUTS.slice(0, callouts).map(({ bx, by, tx, ty }) => <g key={`${bx}${by}`} className="md-callout"><line x1={bx} y1={by} x2={tx} y2={ty} /><circle cx={tx} cy={ty} r="2.5" /></g>)}
         {/* dimension lines */}
         <line x1="60" y1="64" x2="60" y2="36" className="md-ext" /><line x1="300" y1="64" x2="300" y2="36" className="md-ext" />
         <line x1="66" y1="44" x2="294" y2="44" className="md-dim" /><path d="M60 44 l9 -4 v8 z M300 44 l-9 -4 v8 z" className="md-arrow" />
@@ -60,8 +73,9 @@ export function ModuleDrawing() {
         <text x="386" y="290" className="md-note">ตรวจรับ</text>
 
         <text x="180" y="16" textAnchor="middle" className="md-title">ONE WORKFLOW</text>
-        <text x="470" y="318" textAnchor="end" className="md-small">baseline → prototype → acceptance</text>
+        <text x="470" y="318" textAnchor="end" className="md-small md-seq">baseline → prototype → acceptance</text>
       </svg>
+      {children}
     </div>
   );
 }

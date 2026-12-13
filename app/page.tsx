@@ -19,11 +19,12 @@ const zones = ['1', '2', '3', '4', '5', '6'];
 function DrawingView() {
   return (
     <div className="bp-view-frame">
-      <ModuleDrawing />
-      {/* Callout balloons: their numbers are the item numbers of the parts list in #offer. */}
-      <ol className="bp-callouts" aria-hidden="true">
-        {site.scope.map((item, index) => <li key={item} className={`bp-callout bp-callout-${index + 1}`}><span>{index + 1}</span></li>)}
-      </ol>
+      <ModuleDrawing callouts={site.scope.length}>
+        {/* Callout balloons: their numbers are the item numbers of the parts list in #offer. */}
+        <ol className="bp-callouts" aria-hidden="true">
+          {site.scope.map((item, index) => <li key={item} className={`bp-callout bp-callout-${index + 1}`}><span>{index + 1}</span></li>)}
+        </ol>
+      </ModuleDrawing>
     </div>
   );
 }
