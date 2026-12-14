@@ -8,6 +8,7 @@ import { PseoLandingPage } from '@/components/pseo-page';
 import { pseoService } from '@/lib/pseo';
 import { readinessCopy } from '@/lib/readiness';
 import { site } from '@/lib/site';
+import { CALLOUTS, drawingLabel } from '@/components/module-drawing';
 
 // renderToString escapes text, so data copy such as "R&D" appears as "R&amp;D".
 const esc = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -22,6 +23,13 @@ describe('home page', () => {
     expect(html).toContain('ไม่มีชื่อหรือผลงานลูกค้า');
     // Internal stage codes, palette names and status tags stay off the public page.
     for (const note of ['no client claims', 'content-safe', 'message testing', `${site.stage} / ${site.status}`, site.design.material]) expect(html).not.toContain(esc(note));
+  });
+
+  it('gives the callout drawing a text equivalent: each number, its parts-list item and the feature it marks', () => {
+    const html = renderToString(<HomePage />);
+    const label = drawingLabel(site.scope);
+    expect(html).toContain(`role="img" aria-label="${esc(label)}"`);
+    site.scope.forEach((item, i) => expect(label).toContain(`${i + 1} ${item}: ชี้ที่${CALLOUTS[i].part}`));
   });
 
   it('renders the sprint flow diagram with its first step and controls', () => {

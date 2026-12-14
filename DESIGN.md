@@ -8,11 +8,34 @@
 
 หน้าแรกเริ่มด้วย promise ที่อธิบายการตัดสินใจที่ช่วยได้ ต่อด้วย thesis, working artifact, buyer/offer/status signal และ CTA ไปยัง scope ที่มีจริง
 
+
+## Identity (round 2, 2026-12-11)
+
+Own mark, header, nav, button, heading style and hero drawing, so the site no longer shares the agency number box, nav, button and the repeated heading style.
+
+- **Mark**: a title block in miniature (frame, datum target, blue revision delta), `components/site-mark.tsx` (home page header and footer; the service pages keep the shared number box for now).
+- **Header**: mono brand, boxed DWG label, nav as a sheet index (joined cells `DET B / REV / SHT 2` over the Thai label). **Button**: blue plate with registration corner marks outside it.
+- **Headings**: the problem heading is led by a section bubble (A over 1); detail headings carry a blue edge bar.
+- **Hero artifact**: `components/module-drawing.tsx`, a two-view drawing of one workflow module — front view with core, pins, traces and connector, side view, centre and hidden lines, dimension lines without figures, a revision cloud with delta A, leader notes ฐานเดิม / ต้นแบบ / ตรวจรับ. The numbered callouts stay over it.
+- **Footer**: a title-block strip (name cell, notice cell, links row).
+
 ## Signature artifact
 
 One process, drawn from friction to measurable handoff.
 
 Artifact ใช้ geometry ที่อธิบายภาษาของ vertical นี้และทำหน้าที่เป็น evidence loom: buyer → problem → offer → readiness
+
+## Page structure
+
+หน้าแรกเป็นแผ่นแบบวิศวกรรม (engineering drawing sheet): กรอบแผ่นแบบสองเส้นบนกระดาษ blueprint มีแถบเลขโซน 1–6 ด้านบน (`app/page.tsx`, CSS `.bp-*` ใน `app/globals.css`)
+
+- GENERAL ARRANGEMENT (`#top`): promise (h1), thesis, CTA, ลิงก์ service page; artifact เป็น VIEW 1 ในกรอบเส้นประ มี balloon เลข 1–5 ชี้เข้าแบบ
+- Title block มุมขวาล่าง: Project, buyer, offer, สถานะ, DWG และ REV แทนแถว signal 3 ช่อง
+- SECTION A–A: problem อยู่ใต้เส้นบอกขนาดระหว่างเครื่องหมายตัด A–A
+- DETAIL B (`#offer`): offer, offerDetail; scope เป็นตาราง parts list ที่เลข item ตรงกับ balloon ในแบบ; asset และ fit เป็น NOTE 1–2
+- DETAIL C (`#flow`): FlowDiagram
+- REVISION BLOCK (`#readiness`): readiness อยู่ในแถว revision "A" มีลิงก์ portfolio หนึ่งลิงก์
+- footer เป็นแถบล่างของแผ่นแบบ; จอแคบ: title block เรียงเป็นแถว, โซนเหลือ 3 ช่อง
 
 ## Boundaries
 
