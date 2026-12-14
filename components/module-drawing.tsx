@@ -65,12 +65,12 @@ export function ModuleDrawing({ callouts = 0, children }: { callouts?: number; c
         <line x1="300" y1="160" x2="370" y2="160" className="md-proj" />
 
         {/* leader notes */}
-        <g className="md-leader"><circle cx="96" cy="230" r="3" /><polyline points="96,230 120,286 150,286" /></g>
-        <text x="154" y="290" className="md-note">ฐานเดิม</text>
-        <g className="md-leader"><circle cx="196" cy="186" r="3" /><polyline points="196,186 232,286 262,286" /></g>
-        <text x="266" y="290" className="md-note">ต้นแบบ</text>
-        <g className="md-leader"><circle cx="304" cy="210" r="3" /><polyline points="304,210 360,286 382,286" /></g>
-        <text x="386" y="290" className="md-note">ตรวจรับ</text>
+        <g className="md-leader"><circle cx="96" cy="230" r="3" /><polyline points="96,230 100,286 110,286" /></g>
+        <text x="114" y="290" className="md-note">ฐานเดิม</text>
+        <g className="md-leader"><circle cx="196" cy="186" r="3" /><polyline points="196,186 226,286 236,286" /></g>
+        <text x="240" y="290" className="md-note">ต้นแบบ</text>
+        <g className="md-leader"><circle cx="304" cy="210" r="3" /><polyline points="304,210 350,286 360,286" /></g>
+        <text x="364" y="290" className="md-note">ตรวจรับ</text>
 
         <text x="180" y="16" textAnchor="middle" className="md-title">ONE WORKFLOW</text>
         <text x="470" y="318" textAnchor="end" className="md-small md-seq">baseline → prototype → acceptance</text>

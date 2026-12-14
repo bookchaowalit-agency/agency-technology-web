@@ -432,13 +432,13 @@ a { color: inherit; }
 @media (max-width: 650px) {
   .md-note { font-size: 20px; }
   .md-small { font-size: 15px; }
-  .md-seq { font-size: 17px; }
+  .md-seq { font-size: 16px; }
   .md-title { font-size: 16px; }
 }
 @media (max-width: 420px) {
-  .md-note { font-size: 24px; }
+  .md-note { font-size: 20px; }
   .md-small { font-size: 16px; }
-  .md-seq { font-size: 20px; }
+  .md-seq { font-size: 16px; }
   .md-title { font-size: 18px; }
 }
 
