@@ -428,19 +428,26 @@ a { color: inherit; }
 .md-title { fill: var(--ink); font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: .1em; }
 .md-callout line { stroke: var(--accent); stroke-width: 1; }
 .md-callout circle { fill: var(--accent); }
-/* The SVG scales down with the viewport; raise its text in viewBox units so it stays readable on phones. */
-@media (max-width: 650px) {
-  .md-note { font-size: 20px; }
-  .md-small { font-size: 15px; }
-  .md-seq { font-size: 16px; }
-  .md-title { font-size: 16px; }
+/* The SVG scales with its own box (W px wide shows the 480-unit viewBox at W/480), and that box is narrow both on
+   phones and in the two-column hero on desktop. So the text sizes follow the drawing width, not the viewport, and
+   keep every word at about 12px or more on screen. Below 330px the English title and sequence would run into the
+   callouts (they repeat the Thai leader notes) and the delta letter is too small, so they are left out there. */
+.md-art { container-type: inline-size; }
+@container (max-width: 420px) {
+  .md-note { font-size: 22px; }
+  .md-small { font-size: 20px; }
+  .md-seq, .md-title { font-size: 18px; }
+  .md-delta-t { display: none; }
 }
-/* Phones: the drawing is ~0.55x its viewBox, so its words get larger sizes to stay near 12-14px on screen; the
-   English title and sequence would run into the callouts or repeat the Thai leader notes, and the delta letter is too small to read, so they are left out there. */
-@media (max-width: 420px) {
-  .md-note { font-size: 26px; }
+@container (max-width: 330px) {
+  .md-note { font-size: 28px; }
   .md-small { font-size: 26px; }
-  .md-seq, .md-delta-t, .md-title { display: none; }
+  .md-seq, .md-title { display: none; }
+}
+@container (min-width: 421px) {
+  .md-note { font-size: 16px; }
+  .md-small, .md-seq, .md-title { font-size: 14px; }
+  .md-delta-t { font-size: 12px; }
 }
 
 /* Footer: a title-block strip. */
