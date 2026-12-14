@@ -43,7 +43,7 @@ export default function HomePage() {
           <SiteMark />
           <span><strong>{site.name}</strong><small>{site.thaiName}</small></span>
         </a>
-        <span className="bp-dwg" aria-hidden="true">DWG {dwg} · SHEET 1 / 1</span>
+        <span className="bp-dwg" aria-hidden="true">DWG {dwg} · SHEET 1 / 2</span>
         <nav aria-label="เมนูหลัก" className="bp-index"><a href="#offer"><span aria-hidden="true">DET B</span>ขอบเขต</a><a href="#readiness"><span aria-hidden="true">REV</span>ความพร้อม</a><Link href={servicePath}><span aria-hidden="true">SHT 2</span>บริการ</Link></nav>
       </header>
 
