@@ -8,7 +8,7 @@ import { sprintFlow } from '@/lib/sprint-flow';
 import { FlowDiagram } from '@bookchaowalit/ui-flow-diagram';
 import '@bookchaowalit/ui-flow-diagram/styles.css';
 import { SiteMark } from '@/components/site-mark';
-import { ModuleDrawing } from '@/components/module-drawing';
+import { ModuleDrawing, drawingLabel } from '@/components/module-drawing';
 
 // Engineering drawing sheet: a framed sheet with zone marks, the blueprint artifact as the main view with
 // numbered callouts, a title block bottom-right, a section cut for the problem, a parts list whose item numbers
@@ -19,7 +19,7 @@ const zones = ['1', '2', '3', '4', '5', '6'];
 function DrawingView() {
   return (
     <div className="bp-view-frame">
-      <ModuleDrawing callouts={site.scope.length}>
+      <ModuleDrawing callouts={site.scope.length} label={drawingLabel(site.scope)}>
         {/* Callout balloons: their numbers are the item numbers of the parts list in #offer. */}
         <ol className="bp-callouts" aria-hidden="true">
           {site.scope.map((item, index) => <li key={item} className={`bp-callout bp-callout-${index + 1}`}><span>{index + 1}</span></li>)}

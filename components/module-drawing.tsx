@@ -1,6 +1,6 @@
 // Hero artifact: a two-view technical drawing of one workflow module — front view with the core, traces and a
 // connector, a side view, centre lines, hidden lines, dimension lines without figures, leader notes
-// (ฐานเดิม / ต้นแบบ / ตรวจรับ) and a revision cloud. Decorative only: no product or measurement is claimed.
+// (ฐานเดิม / ต้นแบบ / ตรวจรับ) and a revision cloud. No product or measurement is claimed.
 import type { ReactNode } from 'react';
 
 function cloud(x: number, y: number, w: number, h: number, r = 7) {
@@ -15,18 +15,26 @@ function cloud(x: number, y: number, w: number, h: number, r = 7) {
 // Callout leaders in viewBox units: balloon centre (bx, by) → the feature it marks (tx, ty). The HTML balloons
 // are placed at the same points (see .bp-callout-N in globals.css), so leaders stay on the module at any width.
 export const CALLOUTS = [
-  { bx: 24, by: 24, tx: 76, ty: 86 }, // corner fixing
-  { bx: 320, by: 24, tx: 298, ty: 108 }, // connector
-  { bx: 460, by: 130, tx: 420, ty: 140 }, // side view
-  { bx: 460, by: 24, tx: 418, ty: 72 }, // side view top
-  { bx: 24, by: 300, tx: 60, ty: 250 }, // enclosure base
+  { bx: 24, by: 24, tx: 76, ty: 86, part: 'จุดยึดมุมของโมดูล' },
+  { bx: 320, by: 24, tx: 298, ty: 108, part: 'ขั้วต่อด้านขวา' },
+  { bx: 460, by: 130, tx: 420, ty: 140, part: 'ภาพด้านข้าง' },
+  { bx: 460, by: 24, tx: 418, ty: 72, part: 'ด้านบนของภาพด้านข้าง' },
+  { bx: 24, by: 300, tx: 60, ty: 250, part: 'ฐานของกล่อง' },
 ];
 
-export function ModuleDrawing({ callouts = 0, children }: { callouts?: number; children?: ReactNode }) {
+// Text equivalent of the drawing for screen readers: which feature each numbered callout points to, with the
+// parts-list item that carries the same number.
+export function drawingLabel(items: readonly string[]): string {
+  const keyed = items.slice(0, CALLOUTS.length).map((item, i) => `${i + 1} ${item}: ชี้ที่${CALLOUTS[i].part}`);
+  return `แบบวาดโมดูลหนึ่งชิ้น ภาพด้านหน้าและด้านข้าง หมายเลขบนภาพตรงกับตารางขอบเขตตั้งต้น: ${keyed.join('; ')}`;
+}
+
+// With a label the drawing is one image for screen readers (its parts are hidden); without one it is decorative.
+export function ModuleDrawing({ callouts = 0, label, children }: { callouts?: number; label?: string; children?: ReactNode }) {
   const pins = [0, 1, 2, 3, 4];
   return (
-    <div className="artifact artifact-blueprint md-art" aria-hidden="true">
-      <svg viewBox="0 0 480 330" focusable="false">
+    <div className="artifact artifact-blueprint md-art" {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })}>
+      <svg viewBox="0 0 480 330" focusable="false" aria-hidden="true">
         {CALLOUTS.slice(0, callouts).map(({ bx, by, tx, ty }) => <g key={`${bx}${by}`} className="md-callout"><line x1={bx} y1={by} x2={tx} y2={ty} /><circle cx={tx} cy={ty} r="2.5" /></g>)}
         {/* dimension lines */}
         <line x1="60" y1="64" x2="60" y2="36" className="md-ext" /><line x1="300" y1="64" x2="300" y2="36" className="md-ext" />
