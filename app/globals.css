@@ -251,8 +251,8 @@ a { color: inherit; }
    ------------------------------------------------------------------------------------------------ */
 .bp-shell {
   --bp-pad: clamp(16px, 4vw, 56px);
-  --bp-minor: color-mix(in srgb, var(--accent) 9%, var(--bg));
-  --bp-major: color-mix(in srgb, var(--accent) 17%, var(--bg));
+  --bp-minor: color-mix(in srgb, var(--accent) 6%, var(--bg));
+  --bp-major: color-mix(in srgb, var(--accent) 11%, var(--bg)); /* light enough that muted and blue text keep 4.5:1 where a line crosses it */
   overflow: clip;
   background: var(--panel);
 }
