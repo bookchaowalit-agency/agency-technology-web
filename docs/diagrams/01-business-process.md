@@ -62,7 +62,7 @@ Sources: `PRODUCT.md` (Live URL and deploy state)
 | ID | As-Is → To-Be | Status | Owner | Evidence |
 |---|---|---|---|---|
 | G1 | deploy by Vercel CLI, `main` push does not deploy → Vercel Git link, push to `main` deploys | done | owner | `PRODUCT.md` (owner action D9, 2026-10-23); Vercel API 2026-11-28: project `solo-agency-technology` Git link → `bookchaowalit-agency/agency-technology-web`, production branch `main` |
-| G2 | noindex by default → owner decides when to set an approved `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_SITE_INDEXABLE=true`. Inquiry intake is a separate matter: out of scope for this showcase (no lead collection), and the readiness gate in `lib/pseo.ts` must pass before any inquiry is accepted | decide | owner | `PRODUCT.md`, `lib/pseo.ts` (readiness), `AGENTS.md` (no lead collection); owner decision needed for indexing; no spec in repo |
+| G2 | noindex by default → owner decides when to set an approved `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_SITE_INDEXABLE=true`. Inquiry intake is a separate matter: the CRM form takes it (one link, owner approval 2026-12-25), this showcase collects nothing, and the readiness gate in `lib/pseo.ts` must pass before any work starts | decide | owner | `PRODUCT.md`, `lib/pseo.ts` (readiness), `AGENTS.md` (no lead collection); owner decision needed for indexing; no spec in repo |
 
 ## Open questions
 

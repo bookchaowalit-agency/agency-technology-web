@@ -19,7 +19,7 @@ send anything.
 1. Home page: promise, buyer, starting offer, scope (AI systems, Software, Data, Cloud, Automation), what must be built, and an honest readiness note
    (`target` / P1, "กำลังเตรียมเปิดให้บริการ").
 2. Service page: search intent, a 4-step workflow, deliverables, evidence boundary and the readiness
-   gate that must pass before any inquiry is accepted. It carries Service and BreadcrumbList JSON-LD.
+   gate that must pass before any work starts (problems can be sent through the CRM form). It carries Service and BreadcrumbList JSON-LD.
 3. Search engines are kept out by default (`noindex, nofollow`, `Disallow: /`, empty sitemap). Indexing turns on only
    when an approved `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_SITE_INDEXABLE=true` are set at build time.
 4. Browser errors go to Sentry (errors only, personal data stripped) when `NEXT_PUBLIC_SENTRY_DSN` is set.
