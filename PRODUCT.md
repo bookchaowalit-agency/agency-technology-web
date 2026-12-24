@@ -30,6 +30,7 @@ send anything.
 - ใช้หลักคิดจาก AI Trust readiness และระบบ automation ภายในเป็น evidence anchor
 - ผลลัพธ์ของลูกค้าต้องถูกเก็บและอนุมัติแยกก่อนนำมาอ้างเป็น case study
 - หน้านี้ไม่อ้าง productivity outcome, SLA หรือการรับรองด้านความปลอดภัย
+- One link on the home page leads out to https://crm.bookchaowalit.com/inquiry/technology (owner approval 2026-12-25); this site itself has none of the following.
 - No lead form, inquiry intake, account, API, database, analytics identifier or client data.
 - No clients, case studies or results. The workflow and deliverables describe a planned scope, not delivered work.
 

@@ -22,7 +22,8 @@ flowchart TD
   VISITOR --> SERVICE["/services/ directory (no JSON-LD)"]
   VISITOR --> DETAIL["/services/ai-automation-workflow-sprint/ (Service + BreadcrumbList JSON-LD)"]
   VISITOR --> OTHER["unknown path: not-found page"]
-  HOME --> NOFORM["dead end: no form, no API, no database, no inquiry intake"]
+  HOME --> INTAKE["link out: https://crm.bookchaowalit.com/inquiry/technology"]
+  HOME --> NOFORM["this site: no form, no API, no database, no inquiry intake"]
   HOME --> PORTFOLIO["out-link to agency portfolio, privacy, status, mail"]
   SERVICE --> NOFORM
   DETAIL --> NOFORM
