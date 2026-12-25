@@ -26,7 +26,7 @@ export const CALLOUTS = [
 // parts-list item that carries the same number.
 export function drawingLabel(items: readonly string[]): string {
   const keyed = items.slice(0, CALLOUTS.length).map((item, i) => `${i + 1} ${item}: ชี้ที่${CALLOUTS[i].part}`);
-  return `แบบวาดโมดูลหนึ่งชิ้น ภาพด้านหน้าและด้านข้าง หมายเลขบนภาพตรงกับตารางขอบเขตตั้งต้น: ${keyed.join('; ')}`;
+  return `แบบวาดโมดูลหนึ่งชิ้น ภาพด้านหน้าและด้านข้าง หมายเลขบนภาพตรงกับตารางขอบเขตที่วางแผนไว้: ${keyed.join('; ')}`;
 }
 
 // With a label the drawing is one image for screen readers (its parts are hidden); without one it is decorative.
@@ -66,7 +66,7 @@ export function ModuleDrawing({ callouts = 0, label, children }: { callouts?: nu
         <path d="M246 92 l9 -15 l9 15 z" className="md-delta" /><text x="255" y="90" textAnchor="middle" className="md-delta-t">A</text>
 
         {/* side view */}
-        <text x="395" y="58" textAnchor="middle" className="md-small">SIDE</text>
+        <text x="395" y="58" textAnchor="middle" className="md-small">ด้านข้าง</text>
         <rect x="370" y="70" width="50" height="180" rx="6" className="md-obj" />
         <line x1="384" y1="78" x2="384" y2="242" className="md-hidden" /><line x1="406" y1="78" x2="406" y2="242" className="md-hidden" />
         <line x1="395" y1="62" x2="395" y2="258" className="md-center" />
@@ -80,8 +80,8 @@ export function ModuleDrawing({ callouts = 0, label, children }: { callouts?: nu
         <g className="md-leader"><circle cx="304" cy="210" r="3" /><polyline points="304,210 350,286 360,286" /></g>
         <text x="364" y="290" className="md-note">ตรวจรับ</text>
 
-        <text x="180" y="16" textAnchor="middle" className="md-title">ONE WORKFLOW</text>
-        <text x="470" y="318" textAnchor="end" className="md-small md-seq">baseline → prototype → acceptance</text>
+        <text x="180" y="16" textAnchor="middle" className="md-title">งานเดียว</text>
+        <text x="470" y="318" textAnchor="end" className="md-small md-seq">ฐานเดิม → ต้นแบบ → ตรวจรับ</text>
       </svg>
       {children}
     </div>

@@ -34,7 +34,7 @@ export default function HomePage() {
   // Widened so the same page compiles for every vertical, whatever its status literal.
   const locked = (site.status as AgencyStatus) === 'locked';
   const servicePath = `/services/${pseoService.slug}`;
-  const dwg = `SE-${String(site.number).padStart(2, '0')}`;
+  const dwg = `A-${String(site.number).padStart(2, '0')}`;
 
   return (
     <div className={`site-shell bp-shell archetype-${site.design.archetype}`} data-site={site.slug}>
@@ -44,7 +44,7 @@ export default function HomePage() {
           <span><strong>{site.name}</strong><small>{site.thaiName}</small></span>
         </a>
         <span className="bp-dwg" aria-hidden="true">DWG {dwg} · SHEET 1 / 2</span>
-        <nav aria-label="เมนูหลัก" className="bp-index"><a href="#offer"><span aria-hidden="true">DET B</span>ขอบเขต</a><a href="#readiness"><span aria-hidden="true">REV</span>ความพร้อม</a><Link href={servicePath}><span aria-hidden="true">SHT 2</span>บริการ</Link></nav>
+        <nav aria-label="เมนูหลัก" className="bp-index"><a href="#offer">ขอบเขต</a><a href="#readiness">ความพร้อม</a><Link href={servicePath}>บริการ</Link></nav>
       </header>
 
       <main id="main-content" className="bp-sheet">
@@ -61,18 +61,18 @@ export default function HomePage() {
             </div>
             {/* No portfolio link here: the revision block below holds the page's one link to it (pSEO plan). */}
             {locked ? <p className="locked-note">{site.fit}</p> : null}
-            <Link className="pseo-home-link" href={servicePath}>ดู service page <span aria-hidden="true">↗</span></Link>
+            <Link className="pseo-home-link" href={servicePath}>ดูรายละเอียดบริการ <span aria-hidden="true">↗</span></Link>
           </div>
 
           <figure className="bp-view">
             <DrawingView />
-            <figcaption><span className="bp-view-no" aria-hidden="true">VIEW 1</span><span lang="en">{site.design.artifactCaption}</span></figcaption>
+            <figcaption><span className="bp-view-no" aria-hidden="true">VIEW 1</span><span>{site.design.artifactCaption}</span></figcaption>
           </figure>
 
-          <dl className="bp-titleblock" aria-label="ขอบเขตของ vertical">
-            <div className="bp-tb-name"><dt lang="en">Project</dt><dd>{site.name}</dd></div>
+          <dl className="bp-titleblock" aria-label="สรุปบริการ">
+            <div className="bp-tb-name"><dt>ชื่อ</dt><dd>{site.name}</dd></div>
             <div><dt>สำหรับใคร</dt><dd>{site.buyer}</dd></div>
-            <div><dt>เริ่มจาก</dt><dd>{site.offer}</dd></div>
+            <div><dt>บริการแรก</dt><dd>{site.offer}</dd></div>
             <div><dt>สถานะ</dt><dd>{readiness.label}</dd></div>
             <div className="bp-tb-meta" aria-hidden="true"><dt>DWG</dt><dd>{dwg}</dd></div>
             <div className="bp-tb-meta" aria-hidden="true"><dt>REV</dt><dd>A</dd></div>
@@ -81,7 +81,7 @@ export default function HomePage() {
 
         <section className="bp-section-cut" aria-labelledby="bp-problem">
           <p className="bp-tag" aria-hidden="true">SECTION A–A</p>
-          <h2 id="bp-problem" className="bp-sec-head"><span className="bp-sec-bubble" aria-hidden="true"><b>A</b><b>1</b></span>โจทย์ที่ต้องทำให้เห็นชัด</h2>
+          <h2 id="bp-problem" className="bp-sec-head"><span className="bp-sec-bubble" aria-hidden="true"><b>A</b><b>1</b></span>ปัญหาที่อยากช่วยแก้</h2>
           <div className="bp-dimension" aria-hidden="true"><span className="bp-cut-mark">A</span><i /><span className="bp-cut-mark">A</span></div>
           <p className="bp-problem">{site.problem}</p>
         </section>
@@ -94,43 +94,45 @@ export default function HomePage() {
           </div>
           <div className="bp-offer-body">
             <table className="bp-parts">
-              <caption>ขอบเขตตั้งต้น</caption>
-              <thead><tr><th scope="col" lang="en">Item</th><th scope="col">รายการ</th></tr></thead>
+              <caption>ขอบเขตที่วางแผนไว้</caption>
+              <thead><tr><th scope="col">ข้อ</th><th scope="col">รายการ</th></tr></thead>
               <tbody>
                 {site.scope.map((item, index) => <tr key={item}><td><span className="bp-balloon">{index + 1}</span></td><td><LangText text={item} /></td></tr>)}
               </tbody>
             </table>
             <ol className="bp-notes" aria-label="หมายเหตุทั่วไป">
-              <li><h3>สิ่งที่ต้อง build</h3><p>{site.asset}</p></li>
-              <li><h3>fit ตอนนี้</h3><p>{site.fit}</p></li>
+              <li><h3>สิ่งที่จะได้</h3><ul className="plain-list">{pseoService.deliverables.map((item) => <li key={item}>{item}</li>)}</ul></li>
+              <li><h3>ข้อจำกัดที่ควรรู้</h3><ul className="plain-list">{pseoService.evidence.map((item) => <li key={item}>{item}</li>)}</ul></li>
             </ol>
           </div>
         </section>
 
         <section id="flow" className="bp-flow" aria-labelledby="flow-title">
           <p className="bp-tag" aria-hidden="true">DETAIL C</p>
-          <h2 id="flow-title">Sprint เดินยังไง</h2>
-          <FlowDiagram spec={sprintFlow} ariaLabel="Workflow sprint: เลือก workflow เดียว วัด baseline ออกแบบระบบ ส่ง prototype แล้วตรวจรับตาม acceptance criteria" />
+          <h2 id="flow-title">เริ่มอย่างไร</h2>
+          <FlowDiagram spec={sprintFlow} ariaLabel="ขั้นตอน: เลือกงานเดียว วัดตัวเลขก่อนทำ ออกแบบระบบ ส่งต้นแบบ แล้วตรวจรับตามเกณฑ์" />
         </section>
 
         <section id="readiness" className="bp-revision" aria-labelledby="bp-readiness">
           <div className="bp-revision-head">
             <p className="bp-tag" aria-hidden="true">REVISION BLOCK</p>
-            <h2 id="bp-readiness">สถานะที่พูดได้ตรง ๆ</h2>
-            <p className="bp-lede">หน้านี้เป็นตัวอย่างแนวคิดบริการ ยังไม่มีแบบฟอร์มรับงานและไม่เก็บข้อมูลลูกค้า</p>
+            <h2 id="bp-readiness">ตอนนี้อยู่ขั้นไหน</h2>
+            <p className="bp-lede">หน้านี้เป็นตัวอย่างแนวคิดบริการ เว็บนี้ไม่มีแบบฟอร์มและไม่เก็บข้อมูลลูกค้า</p>
           </div>
           <div className="bp-rev-row">
             <span className="bp-rev-letter" aria-hidden="true">A</span>
             <div className="readiness-note bp-rev-note">
               <strong>{readiness.label}</strong>
               <p>{readiness.note}</p>
-              {/* No inquiry call to action until the readiness gate opens intake (AGENTS.md); point to the portfolio instead. */}
-              <a className="readiness-link" href={portfolioHref}>ดูทั้ง 14 กลุ่มงาน <span aria-hidden="true">↗</span></a>
+              {/* The one public intake link (owner approval 2026-12-25, AGENTS.md): the form, consent and data live in the CRM. */}
+              <p>มีงานที่อยากให้ระบบช่วย ส่งโจทย์ให้ทีมอ่านก่อนได้ การส่งโจทย์ยังไม่ใช่การจ้างงาน</p>
+              <div style={{ display: 'flex', flexWrap: 'wrap', columnGap: 20 }}><a className="readiness-link" href="https://crm.bookchaowalit.com/inquiry/technology">ส่งโจทย์ระบบและ AI <span aria-hidden="true">↗</span></a>
+              <a className="readiness-link" href={portfolioHref}>ดูทั้ง 14 กลุ่มงาน <span aria-hidden="true">↗</span></a></div>
             </div>
           </div>
         </section>
 
-        <footer className="site-footer bp-footer"><span className="bp-footer-name"><SiteMark className="site-mark-sm" />SE / {site.name}</span><span>ตัวอย่างบริการ · ไม่มีชื่อหรือผลงานลูกค้า</span><SiteLinks /></footer>
+        <footer className="site-footer bp-footer"><span className="bp-footer-name"><SiteMark className="site-mark-sm" />{site.name}</span><span>ตัวอย่างบริการ · ไม่มีชื่อหรือผลงานลูกค้า</span><SiteLinks /></footer>
       </main>
     </div>
   );

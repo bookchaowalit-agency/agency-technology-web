@@ -19,7 +19,7 @@ describe('home page', () => {
     expect(html.replace(/<[^>]*>/g, "")).toContain(esc(site.promise));
     for (const item of site.scope) expect(html.replace(/<[^>]*>/g, "")).toContain(esc(item));
     expect(html).toContain(esc(readinessCopy(site.status).label));
-    expect(html).toContain('ยังไม่มีแบบฟอร์มรับงานและไม่เก็บข้อมูลลูกค้า');
+    expect(html).toContain('เว็บนี้ไม่มีแบบฟอร์มและไม่เก็บข้อมูลลูกค้า');
     expect(html).toContain('ไม่มีชื่อหรือผลงานลูกค้า');
     // Internal stage codes, palette names and status tags stay off the public page.
     for (const note of ['no client claims', 'content-safe', 'message testing', `${site.stage} / ${site.status}`, site.design.material]) expect(html).not.toContain(esc(note));
@@ -35,7 +35,7 @@ describe('home page', () => {
   it('renders the sprint flow diagram with its first step and controls', () => {
     const html = renderToString(<HomePage />);
     expect(html).toContain('id="flow"');
-    expect(html).toContain('Sprint เดินยังไง');
+    expect(html).toContain('เริ่มอย่างไร');
     expect(html).toContain(esc(sprintFlow.steps[0].text));
     // React marks text boundaries with <!-- --> comments; compare the text only.
     expect(html.replace(/<!-- -->/g, '')).toContain('1 / ' + sprintFlow.steps.length);
@@ -49,13 +49,22 @@ describe('home page', () => {
   });
 });
 
+describe('intake link', () => {
+  it('leads out to the approved form once, from the home page only', () => {
+    const html = renderToString(<HomePage />);
+    expect(html.split('href="https://crm.bookchaowalit.com/inquiry/technology"')).toHaveLength(2);
+    expect(html.slice(html.lastIndexOf('<footer'))).not.toContain('https://crm.bookchaowalit.com/inquiry/technology');
+    for (const page of [<PseoLandingPage key="service" />, <ServicesPage key="index" />, <NotFound key="missing" />]) expect(renderToString(page)).not.toMatch(/crm\.bookchaowalit\.com|baanklang/);
+  });
+});
+
 describe('service pages', () => {
   it('renders the workflow, deliverables, evidence boundary and readiness gate', () => {
     const html = renderToString(<PseoLandingPage />);
     expect(html).toContain(esc(pseoService.title));
     for (const item of [...pseoService.workflow, ...pseoService.deliverables, ...pseoService.evidence]) expect(html).toContain(esc(item));
     expect(html).toContain(esc(pseoService.readiness));
-    expect(html).toContain('no inquiry intake');
+    expect(html).toContain('หน้านี้ไม่มีแบบฟอร์มและไม่เก็บข้อมูล');
     expect(html).not.toMatch(/<form/);
   });
 
@@ -69,5 +78,6 @@ describe('service pages', () => {
   it('renders the service index and the not-found page', () => {
     expect(renderToString(<ServicesPage />)).toContain(esc(pseoService.title));
     expect(renderToString(<NotFound />)).toContain('ไม่พบหน้านี้');
+    expect(renderToString(<NotFound />)).toContain('href="/"');
   });
 });

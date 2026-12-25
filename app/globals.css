@@ -461,3 +461,11 @@ a { color: inherit; }
   .bp-shell .bp-footer { grid-template-columns: 1fr; }
   .bp-shell .bp-footer > span:nth-child(2) { border-top: 1px solid var(--ink); border-left: 0; text-align: left; }
 }
+
+/* Buttons and links people read: 14px or more. */
+.pseo-shell .pseo-button, .pseo-shell .pseo-text-link, .pseo-shell .pseo-aside dd, .pseo-shell .pseo-footer { font-size: 14px; }
+.plain-list { margin: 0; padding-left: 1.2em; }
+.plain-list li { line-height: 1.75; overflow-wrap: anywhere; }
+/* The lists inside a note are plain bullets, not further numbered notes. */
+.bp-notes .plain-list li { display: list-item; padding: 2px 0; border: 0; counter-increment: none; }
+.bp-notes .plain-list li::before { content: none; }
