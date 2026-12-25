@@ -35,7 +35,7 @@ describe('home page', () => {
   it('renders the sprint flow diagram with its first step and controls', () => {
     const html = renderToString(<HomePage />);
     expect(html).toContain('id="flow"');
-    expect(html).toContain('Sprint เดินยังไง');
+    expect(html).toContain('เริ่มอย่างไร');
     expect(html).toContain(esc(sprintFlow.steps[0].text));
     // React marks text boundaries with <!-- --> comments; compare the text only.
     expect(html.replace(/<!-- -->/g, '')).toContain('1 / ' + sprintFlow.steps.length);
@@ -64,7 +64,7 @@ describe('service pages', () => {
     expect(html).toContain(esc(pseoService.title));
     for (const item of [...pseoService.workflow, ...pseoService.deliverables, ...pseoService.evidence]) expect(html).toContain(esc(item));
     expect(html).toContain(esc(pseoService.readiness));
-    expect(html).toContain('no form on this site');
+    expect(html).toContain('หน้านี้ไม่มีแบบฟอร์มและไม่เก็บข้อมูล');
     expect(html).not.toMatch(/<form/);
   });
 
@@ -78,5 +78,6 @@ describe('service pages', () => {
   it('renders the service index and the not-found page', () => {
     expect(renderToString(<ServicesPage />)).toContain(esc(pseoService.title));
     expect(renderToString(<NotFound />)).toContain('ไม่พบหน้านี้');
+    expect(renderToString(<NotFound />)).toContain('href="/"');
   });
 });
