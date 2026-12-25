@@ -117,15 +117,17 @@ export default function HomePage() {
           <div className="bp-revision-head">
             <p className="bp-tag" aria-hidden="true">REVISION BLOCK</p>
             <h2 id="bp-readiness">สถานะที่พูดได้ตรง ๆ</h2>
-            <p className="bp-lede">หน้านี้เป็นตัวอย่างแนวคิดบริการ ยังไม่มีแบบฟอร์มรับงานและไม่เก็บข้อมูลลูกค้า</p>
+            <p className="bp-lede">หน้านี้เป็นตัวอย่างแนวคิดบริการ เว็บนี้ไม่มีแบบฟอร์มและไม่เก็บข้อมูลลูกค้า</p>
           </div>
           <div className="bp-rev-row">
             <span className="bp-rev-letter" aria-hidden="true">A</span>
             <div className="readiness-note bp-rev-note">
               <strong>{readiness.label}</strong>
               <p>{readiness.note}</p>
-              {/* No inquiry call to action until the readiness gate opens intake (AGENTS.md); point to the portfolio instead. */}
-              <a className="readiness-link" href={portfolioHref}>ดูทั้ง 14 กลุ่มงาน <span aria-hidden="true">↗</span></a>
+              {/* The one public intake link (owner approval 2026-12-25, AGENTS.md): the form, consent and data live in the CRM. */}
+              <p>มีงานที่อยากให้ระบบช่วย ส่งโจทย์ให้ทีมอ่านก่อนได้ การส่งโจทย์ยังไม่ใช่การจ้างงาน</p>
+              <div style={{ display: 'flex', flexWrap: 'wrap', columnGap: 20 }}><a className="readiness-link" href="https://crm.bookchaowalit.com/inquiry/technology">ส่งโจทย์ระบบและ AI <span aria-hidden="true">↗</span></a>
+              <a className="readiness-link" href={portfolioHref}>ดูทั้ง 14 กลุ่มงาน <span aria-hidden="true">↗</span></a></div>
             </div>
           </div>
         </section>

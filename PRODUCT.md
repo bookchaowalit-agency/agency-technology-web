@@ -19,7 +19,7 @@ send anything.
 1. Home page: promise, buyer, starting offer, scope (AI systems, Software, Data, Cloud, Automation), what must be built, and an honest readiness note
    (`target` / P1, "กำลังเตรียมเปิดให้บริการ").
 2. Service page: search intent, a 4-step workflow, deliverables, evidence boundary and the readiness
-   gate that must pass before any inquiry is accepted. It carries Service and BreadcrumbList JSON-LD.
+   gate that must pass before any work starts (problems can be sent through the CRM form). It carries Service and BreadcrumbList JSON-LD.
 3. Search engines are kept out by default (`noindex, nofollow`, `Disallow: /`, empty sitemap). Indexing turns on only
    when an approved `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_SITE_INDEXABLE=true` are set at build time.
 4. Browser errors go to Sentry (errors only, personal data stripped) when `NEXT_PUBLIC_SENTRY_DSN` is set.
@@ -30,6 +30,7 @@ send anything.
 - ใช้หลักคิดจาก AI Trust readiness และระบบ automation ภายในเป็น evidence anchor
 - ผลลัพธ์ของลูกค้าต้องถูกเก็บและอนุมัติแยกก่อนนำมาอ้างเป็น case study
 - หน้านี้ไม่อ้าง productivity outcome, SLA หรือการรับรองด้านความปลอดภัย
+- One link on the home page leads out to https://crm.bookchaowalit.com/inquiry/technology (owner approval 2026-12-25); this site itself has none of the following.
 - No lead form, inquiry intake, account, API, database, analytics identifier or client data.
 - No clients, case studies or results. The workflow and deliverables describe a planned scope, not delivered work.
 

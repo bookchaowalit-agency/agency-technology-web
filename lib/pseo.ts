@@ -44,7 +44,7 @@ export const pseoService: PseoService = {
     "ผลลัพธ์ของลูกค้าต้องถูกเก็บและอนุมัติแยกก่อนนำมาอ้างเป็น case study",
     "หน้านี้ไม่อ้าง productivity outcome, SLA หรือการรับรองด้านความปลอดภัย"
   ],
-  "readiness": "สถานะ pilot: ต้องยืนยัน technology lead, process owner, baseline, privacy/security review และวิธีส่งมอบก่อนเปิด inquiry",
+  "readiness": "สถานะ pilot: ต้องยืนยัน technology lead, process owner, baseline, privacy/security review และวิธีส่งมอบก่อนเริ่มงาน",
   "agencySlug": "technology",
   "agencyName": "Technology",
   "agencyThaiName": "เทคโนโลยีและระบบ",
