@@ -285,13 +285,13 @@ a { color: inherit; }
 .bp-callouts { margin: 0; padding: 0; list-style: none; }
 /* Balloon centres sit at the leader start points of CALLOUTS (components/module-drawing.tsx), as a share of the
    480 x 330 viewBox, so they scale with the drawing; the leaders themselves are drawn inside the SVG. */
-.bp-callout { position: absolute; width: 30px; height: 30px; transform: translate(-50%, -50%); }
+.bp-callout { position: absolute; top: var(--y); left: var(--x); width: 30px; height: 30px; transform: translate(-50%, -50%); }
 .bp-callout span { position: relative; z-index: 1; display: grid; place-items: center; width: 30px; height: 30px; color: var(--accent); background: var(--bg); border: 1.5px solid var(--accent); border-radius: 50%; font-family: var(--mono); font-size: 13px; font-weight: 700; }
-.bp-callout-1 { top: calc(24 / 330 * 100%); left: calc(24 / 480 * 100%); }
-.bp-callout-2 { top: calc(24 / 330 * 100%); left: calc(320 / 480 * 100%); }
-.bp-callout-3 { top: calc(130 / 330 * 100%); left: calc(460 / 480 * 100%); }
-.bp-callout-4 { top: calc(24 / 330 * 100%); left: calc(460 / 480 * 100%); }
-.bp-callout-5 { top: calc(300 / 330 * 100%); left: calc(24 / 480 * 100%); }
+.bp-callout-1 { --y: calc(24 / 330 * 100%); --x: calc(24 / 480 * 100%); }
+.bp-callout-2 { --y: calc(24 / 330 * 100%); --x: calc(320 / 480 * 100%); }
+.bp-callout-3 { --y: calc(130 / 330 * 100%); --x: calc(460 / 480 * 100%); }
+.bp-callout-4 { --y: calc(24 / 330 * 100%); --x: calc(460 / 480 * 100%); }
+.bp-callout-5 { --y: calc(300 / 330 * 100%); --x: calc(24 / 480 * 100%); }
 
 .bp-titleblock { display: grid; grid-area: tb; grid-template-columns: repeat(4, minmax(0, 1fr)); align-self: end; margin: 0; background: var(--bg); border: 2px solid var(--ink); }
 .bp-titleblock div { min-width: 0; grid-column: span 2; padding: 9px 12px 10px; border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
@@ -365,6 +365,8 @@ a { color: inherit; }
   .bp-rev-row { grid-template-columns: 44px minmax(0, 1fr); }
 }
 @media (max-width: 650px) { .bp-view-frame .artifact-blueprint strong { top: 16px; bottom: auto; } }
+/* On a phone the 30px balloons are large next to the drawing: hold them inside its edges. The leaders still end under them. */
+@media (max-width: 650px) { .bp-callout { top: clamp(15px, var(--y), 100% - 15px); left: clamp(15px, var(--x), 100% - 15px); } }
 
 /* Identity round 2 (2026-12-11): its own mark (a title block in miniature), a sheet-index nav, a blue plate
    button with registration corner marks, the problem heading led by a section bubble (A / 1), a two-view module
@@ -445,6 +447,11 @@ a { color: inherit; }
   .md-note { font-size: 28px; }
   .md-small { font-size: 28px; }
   .md-seq, .md-title { display: none; }
+}
+/* Phones only (the desktop hero can be this narrow too): balloons 2 and 4 leave no room for SIDE above the side view,
+   so it reads downwards beside it, under balloon 3. */
+@media (max-width: 650px) {
+  @container (max-width: 330px) { .md-side { transform: translate(47px, 150px) rotate(90deg); transform-origin: 395px 58px; } }
 }
 
 /* Footer: a title-block strip. */

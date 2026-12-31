@@ -83,3 +83,51 @@ test("keyboard only: Tab reaches the service link and Enter opens it", async ({ 
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(new RegExp(`/services/${service}/?$`));
 });
+
+for (const width of [320, 375, 414]) {
+  test(`the drawing labels stay apart, inside the drawing and readable at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await open(page);
+    await page.evaluate(() => document.fonts.ready);
+    // The side view stays named for screen readers, however its short label is drawn.
+    const drawing = page.getByRole("img", { name: /ด้านข้าง/ });
+    await expect(drawing).toBeVisible();
+    const { labels, problems } = await drawing.evaluate((element) => {
+      const svg = element.querySelector("svg")!;
+      const edge = svg.getBoundingClientRect();
+      const labels = [...element.querySelectorAll("text, .bp-callout span")]
+        .map((label) => {
+          const size = parseFloat(getComputedStyle(label).fontSize);
+          return {
+            text: label.textContent,
+            box: label.getBoundingClientRect(),
+            // SVG text shrinks with the drawing.
+            size: label.closest("svg") ? (size * edge.width) / svg.viewBox.baseVal.width : size,
+          };
+        })
+        .filter(({ box }) => box.width > 0);
+      const problems: string[] = [];
+      labels.forEach(({ text, box, size }, index) => {
+        if (size < 12) problems.push(`${text} is ${size}px`);
+        if (
+          box.left < edge.left - 0.5 ||
+          box.right > edge.right + 0.5 ||
+          box.top < edge.top - 0.5 ||
+          box.bottom > edge.bottom + 0.5
+        )
+          problems.push(`${text} runs outside`);
+        for (const other of labels.slice(index + 1))
+          if (
+            box.left < other.box.right &&
+            other.box.left < box.right &&
+            box.top < other.box.bottom &&
+            other.box.top < box.bottom
+          )
+            problems.push(`${text} overlaps ${other.text}`);
+      });
+      return { labels: labels.map(({ text }) => text), problems };
+    });
+    expect(labels).toEqual(expect.arrayContaining(["ฐานเดิม", "ต้นแบบ", "ตรวจรับ", "1", "5"]));
+    expect(problems).toEqual([]);
+  });
+}
