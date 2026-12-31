@@ -100,6 +100,13 @@ tests already hold; it adds no new promise. A named test checks the main part of
 - **Checked by:**
   - `tests/ux-floor.test.tsx`: "draws the focus ring at 3:1 or more on the page background"
 
+### AC-12 Drawing on a phone
+
+- **Given / when:** A visitor opens `/` at 320, 375 or 414 px wide.
+- **Then:** The labels in the drawing do not overlap, stay inside it and are 12px or larger, its side view is named for screen readers, and the page does not scroll sideways.
+- **Checked by:**
+  - `e2e/site.e2e.ts`: "the drawing labels stay apart, inside the drawing and readable at ${width}px"
+
 ## Done when
 
 1. `npm run lint`, `npm run typecheck`, `npm test` and `npm run check` pass, and so does CI on the pull request.

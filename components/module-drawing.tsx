@@ -66,7 +66,7 @@ export function ModuleDrawing({ callouts = 0, label, children }: { callouts?: nu
         <path d="M246 92 l9 -15 l9 15 z" className="md-delta" /><text x="255" y="90" textAnchor="middle" className="md-delta-t">A</text>
 
         {/* side view */}
-        <text x="395" y="58" textAnchor="middle" className="md-small">SIDE</text>
+        <text x="395" y="58" textAnchor="middle" className="md-small md-side">SIDE</text>
         <rect x="370" y="70" width="50" height="180" rx="6" className="md-obj" />
         <line x1="384" y1="78" x2="384" y2="242" className="md-hidden" /><line x1="406" y1="78" x2="406" y2="242" className="md-hidden" />
         <line x1="395" y1="62" x2="395" y2="258" className="md-center" />
